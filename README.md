@@ -54,14 +54,45 @@ SecureVault is a secure file management system that encrypts files using AES-256
 ## 📂 Project Structure
 
 secure_file_app/
-├── blueprints/
-├── encryption/
-├── templates/
-├── static/
-├── app.py
-├── models.py
-├── config.py
-├── requirements.txt
+│
+├── app.py                  # Main Flask application entry point
+├── config.py               # App configuration (paths, secrets, DB)
+├── models.py               # Database models (User, EncryptedFile, ActivityLog)
+├── extensions.py           # Flask extensions (db, login manager)
+├── requirements.txt        # Dependencies
+├── README.md               # Project documentation
+├── .gitignore              # Ignore unnecessary files
+│
+├── blueprints/             # Modular route handlers
+│   ├── __init__.py
+│   ├── auth.py             # Login, Register, Logout
+│   ├── files.py            # Upload, Encrypt, Download, Delete
+│   └── admin.py            # Admin dashboard & analytics
+│
+├── encryption/             # Encryption logic
+│   ├── __init__.py
+│   └── crypto.py           # AES (Fernet) encryption/decryption
+│
+├── templates/              # HTML (Jinja2 templates)
+│   ├── base.html
+│   ├── index.html
+│   ├── login.html
+│   ├── register.html
+│   ├── dashboard.html
+│   ├── files.html
+│   ├── upload.html
+│   ├── view_encrypted.html
+│   └── admin_dashboard.html
+│
+├── static/                 # Frontend assets
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── app.js
+│
+├── uploads/                # (Ignored) Decrypted temp files
+├── encrypted/              # (Ignored) Encrypted files
+└── keys/                   # (Ignored) Encryption keys
 
 ---
 
