@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual env
+.venv/
+
+# Database
+app.db
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+
+# Keys & encrypted data (IMPORTANT)
+keys/
+encrypted/
+uploads/

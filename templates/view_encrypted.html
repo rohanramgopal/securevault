@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}View Encrypted | SecureVault{% endblock %}
+
+{% block content %}
+<section class="content-page narrow-page">
+    <div class="page-head">
+        <div>
+            <h2>Encrypted File View</h2>
+            <p>Raw encrypted preview for <strong>{{ file.original_filename }}</strong></p>
+        </div>
+    </div>
+
+    <div class="panel-box">
+        <p><strong>Original file:</strong> {{ file.original_filename }}</p>
+        <p><strong>Encrypted file:</strong> {{ file.encrypted_filename }}</p>
+        <p><strong>Key file:</strong> {{ file.encrypted_key_filename }}</p>
+
+        <div class="form-group" style="margin-top: 18px;">
+            <label>Encrypted Content Preview</label>
+            <textarea rows="18" readonly>{{ encrypted_preview }}</textarea>
+        </div>
+
+        <div class="page-actions" style="margin-top: 18px;">
+            <a class="btn btn-secondary" href="{{ url_for('files.download_encrypted_file', file_id=file.id) }}">Download Encrypted</a>
+            <a class="btn btn-primary" href="{{ url_for('files.list_files') }}">Back to Files</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

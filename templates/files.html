@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Files | SecureVault{% endblock %}
+
+{% block content %}
+<section class="content-page">
+    <div class="hero-panel">
+        <div>
+            <div class="section-kicker">Files</div>
+            <h2>Your Secure File Vault</h2>
+            <p>See original files, encrypted outputs, and inspect the encrypted content.</p>
+        </div>
+        <a class="btn btn-primary" href="{{ url_for('files.upload_file') }}">Upload & Encrypt</a>
+    </div>
+
+    {% if files %}
+        <div class="files-grid">
+            {% for file in files %}
+            <div class="file-card app-file-card">
+                <div class="file-card-title">{{ file.original_filename }}</div>
+                <div class="file-meta"><strong>Encrypted file:</strong> {{ file.encrypted_filename }}</div>
+                <div class="file-meta"><strong>Key file:</strong> {{ file.encrypted_key_filename }}</div>
+                <div class="file-meta"><strong>Uploaded:</strong> {{ file.created_at.strftime('%d %b %Y, %I:%M %p') if file.created_at else 'N/A' }}</div>
+
+                <div class="file-card-actions">
+                    <a class="btn btn-secondary small-btn" href="{{ url_for('files.download_file', file_id=file.id) }}">Download</a>
+                    <a class="btn btn-secondary small-btn" href="{{ url_for('files.download_encrypted_file', file_id=file.id) }}">Encrypted</a>
+                    <a class="btn btn-primary small-btn" href="{{ url_for('files.view_encrypted_file', file_id=file.id) }}">Inspect</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-card">
+            <div class="empty-file-icon">📂</div>
+            <p>No files available</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

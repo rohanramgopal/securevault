@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | SecureVault{% endblock %}
+
+{% block content %}
+<section class="dashboard-page">
+    <div class="page-header">
+        <div>
+            <h2>Admin Dashboard</h2>
+            <p>Monitor users, activity, and encrypted file storage</p>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div>
+                <h3>{{ total_users }}</h3>
+                <p>Total Users</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📁</div>
+            <div>
+                <h3>{{ total_files }}</h3>
+                <p>Total Files</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📝</div>
+            <div>
+                <h3>{{ total_logs }}</h3>
+                <p>System Logs</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="action-tabs">
+        <a href="{{ url_for('admin.view_users') }}" class="btn btn-secondary">Users</a>
+        <a href="{{ url_for('admin.admin_files') }}" class="btn btn-secondary">All Files</a>
+        <a href="{{ url_for('admin.admin_logs') }}" class="btn btn-primary">Logs</a>
+    </div>
+</section>
+{% endblock %}

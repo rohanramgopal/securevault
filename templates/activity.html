@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="card">
+    <h1>My Activity</h1>
+    {% if activities %}
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Action</th>
+            <th>File</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for activity in activities %}
+            <tr>
+              <td>{{ activity.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+              <td>{{ activity.action }}</td>
+              <td>{{ activity.file.filename if activity.file else 'N/A' }}</td>
+              <td>{{ activity.description or 'No details' }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No activity recorded yet.</p>
+    {% endif %}
+  </section>
+{% endblock %}

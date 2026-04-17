@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Upload | SecureVault{% endblock %}
+
+{% block content %}
+<section class="content-page narrow-page">
+    <div class="hero-panel">
+        <div>
+            <div class="section-kicker">Upload</div>
+            <h2>Encrypt a New File</h2>
+            <p>Select a file and store it securely as an encrypted asset.</p>
+        </div>
+    </div>
+
+    <div class="panel-box upload-pro-box">
+        <form method="POST" enctype="multipart/form-data" class="auth-form">
+            <div class="upload-drop">
+                <div class="upload-icon-big">🔐</div>
+                <h3>Choose a file to encrypt</h3>
+                <p>Your file will be encrypted and stored securely.</p>
+                <input type="file" name="file" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Encrypt & Upload</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

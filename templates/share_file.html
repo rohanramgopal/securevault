@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Share File | SecureVault{% endblock %}
+
+{% block content %}
+<section class="content-page narrow-page">
+    <div class="page-head">
+        <div>
+            <h2>Share File</h2>
+            <p>Share <strong>{{ file.original_filename }}</strong> with another user.</p>
+        </div>
+    </div>
+
+    <div class="panel-box">
+        <form method="POST" class="auth-form">
+            <div class="form-group">
+                <label>Recipient Email</label>
+                <input type="email" name="email" placeholder="Enter recipient email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Permission</label>
+                <select name="permission">
+                    <option value="view">View</option>
+                    <option value="download">Download</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Share File</button>
+        </form>
+    </div>
+</section>

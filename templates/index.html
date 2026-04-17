@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}SecureVault{% endblock %}
+
+{% block content %}
+<section class="landing-page">
+    <div class="landing-glow"></div>
+    <div class="shield-box">🛡</div>
+
+    <h1 class="landing-title">
+        Secure File Encryption<br>
+        <span>& Access Control</span>
+    </h1>
+
+    <p class="landing-subtitle">
+        Protect sensitive files with AES-256 encryption and role-based access control.
+        A clean, secure workspace for encrypted storage and controlled access.
+    </p>
+
+    <div class="landing-actions">
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary big-btn">Start Encrypting</a>
+        <a href="{{ url_for('auth.login') }}" class="btn btn-dark big-btn">Sign In</a>
+    </div>
+</section>
+{% endblock %}

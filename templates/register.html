@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Register | SecureVault{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+    <div class="auth-top-link">
+        <a href="{{ url_for('auth.login') }}" class="back-login-link">← Back to Login</a>
+    </div>
+
+    <h2 class="auth-title">Create Account</h2>
+    <p class="auth-subtitle">Register to start securing your files</p>
+
+    <div class="auth-card">
+        <form method="POST" class="auth-form">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Enter username" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="Enter email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter password" required>
+            </div>
+
+            <div class="form-group">
+                <label>Role</label>
+                <div class="role-grid">
+                    <label class="role-card selected">
+                        <input type="radio" name="role" value="user" checked>
+                        <span>User</span>
+                        <small>Upload, download, and inspect files</small>
+                    </label>
+
+                    <label class="role-card">
+                        <input type="radio" name="role" value="admin">
+                        <span>Admin</span>
+                        <small>View user and file statistics</small>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+        </form>
+
+        <p class="auth-footer">
+            Already have an account?
+            <a href="{{ url_for('auth.login') }}">Sign In</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

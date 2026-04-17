@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Users | SecureVault{% endblock %}
+
+{% block content %}
+<section class="content-page">
+    <div class="page-head">
+        <div>
+            <h2>All Users</h2>
+            <p>Admin can view all registered users and roles.</p>
+        </div>
+    </div>
+
+    <div class="files-grid">
+        {% for user in users %}
+        <div class="file-card">
+            <div class="file-card-title">{{ user.username }}</div>
+            <div class="file-meta"><strong>Email:</strong> {{ user.email }}</div>
+            <div class="file-meta"><strong>Role:</strong> {{ user.role }}</div>
+            <div class="file-meta"><strong>Joined:</strong> {{ user.created_at.strftime('%d %b %Y, %I:%M %p') if user.created_at else 'N/A' }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</section>

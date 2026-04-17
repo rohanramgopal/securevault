@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}404 | SecureVault{% endblock %}
+
+{% block content %}
+<section class="content-page narrow-page">
+    <div class="panel-box center-text">
+        <h2>404</h2>
+        <p>Page not found.</p>
+        <a class="btn btn-primary" href="{{ url_for('auth.landing') }}">Go Home</a>
+    </div>
+</section>
