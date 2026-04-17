@@ -93,7 +93,6 @@ secure_file_app/
 ├── uploads/                # (Ignored) Decrypted temp files
 ├── encrypted/              # (Ignored) Encrypted files
 └── keys/                   # (Ignored) Encryption keys
-
 ---
 
 ## ▶️ Run Locally
